@@ -14,7 +14,9 @@ dotenv.config();
 const mongoose = require('mongoose');
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGO_URL)
+mongoose.connect(process.env.MONGO_URL, {
+    dbName: 'publicArchive'
+})
     .then(function() {
         console.log('Connected to MongoDB!');
     })

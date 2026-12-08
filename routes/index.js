@@ -8,6 +8,10 @@ const Entry = require('../models/Entry');
 router.get('/', async function(req, res, next) {
     try {
         const entries = await Entry.find();
+        console.log("Database:", Entry.db.name);
+        console.log("Collection:", Entry.collection.name);
+        console.log("Entries found:", entries.length);
+        
 
         res.render('index', {
             title: 'Messages Across the Ocean',
@@ -15,7 +19,8 @@ router.get('/', async function(req, res, next) {
         });
 
     } catch (error) {
-        next(error);
+       console.error(error);
+       next(error);
     }
 });
 
