@@ -1,9 +1,23 @@
+
 var express = require('express');
 var router = express.Router();
 
-/* GET home page. */
-router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+const Entry = require('../models/Entry');
+
+// GET home page
+router.get('/', async function(req, res, next) {
+    try {
+        const entries = await Entry.find();
+
+        res.render('index', {
+            title: 'Messages Across the Ocean',
+            entries: entries
+        });
+
+    } catch (error) {
+        next(error);
+    }
 });
 
 module.exports = router;
+
