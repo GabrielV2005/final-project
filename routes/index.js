@@ -24,5 +24,60 @@ router.get('/', async function(req, res, next) {
     }
 });
 
+// API
+router.get('/entries', async function(req, res) {
+    try {
+        const entries = await Entry.find().sort({ _id: -1 });
+
+        res.status(200).json(entries);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Could not retrieve messages.'
+        });
+    }
+});
+
+
+//  Anonymous Message
+router.post('/entries', async function(req, res) {
+    try {
+        const { message } = req.body;
+
+        if (typeof message !== 'string' || !message.trim()) {
+            return res.status(400).json({
+                error: 'Please enter a message.'
+            });
+        }
+
+        if (message.length > 500) {
+            return res.status(400).json({
+                error: 'Message must be 500 characters or fewer.'
+            });
+        }
+
+        const newEntry = new Entry({
+            message: message.trim(),
+            year: new Date().getFullYear()
+        });
+
+        const savedEntry = await newEntry.save();
+
+        res.status(201).json(savedEntry);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            error: 'Could not save your message.'
+        });
+    }
+});
+
+
+
+
 module.exports = router;
 

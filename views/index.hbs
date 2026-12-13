@@ -1,12 +1,61 @@
 
+
 <h1>{{title}}</h1>
-<p>Messages from people across the world.</p>
+<p>Send a thought into the ocean. Someone, somewhere, may discover it.</p>
+
+<h2>Release a Message</h2>
+
+<form id="messageForm">
+  <label for="message">Your Anonymous Message</label>
+
+  <textarea
+    id="message"
+    name="message"
+    placeholder="Write something you'd like to send across the ocean..."
+    maxlength="500"
+    required
+  ></textarea>
+
+  <button type="submit">Release Message</button>
+</form>
+
+<h2>Messages Across the Ocean</h2>
 
 {{#each entries}}
   <div class="entry">
-    <h2>{{fromCity}}</h2>
     <p>{{message}}</p>
-    <p><strong>Mood:</strong> {{mood}}</p>
     <p><strong>Year:</strong> {{year}}</p>
+    <p><em>Anonymous</em></p>
   </div>
 {{/each}}
+
+<script>
+document.getElementById('messageForm').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const message = document.getElementById('message').value;
+
+    try {
+        const response = await fetch('/entries', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ message: message })
+        });
+
+        const result = await response.json();
+
+        if (response.ok) {
+            alert('Your message has been released into the ocean!');
+            window.location.reload();
+        } else {
+            alert(result.error || 'Something went wrong.');
+        }
+
+    } catch (error) {
+        console.error(error);
+        alert('Could not send your message. Please try again.');
+    }
+});
+</script>
