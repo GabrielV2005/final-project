@@ -44,7 +44,7 @@ router.get('/entries', async function(req, res) {
 //  Anonymous Message
 router.post('/entries', async function(req, res) {
     try {
-        const { message } = req.body;
+        const { message, year } = req.body;
 
         if (typeof message !== 'string' || !message.trim()) {
             return res.status(400).json({
@@ -58,9 +58,17 @@ router.post('/entries', async function(req, res) {
             });
         }
 
+        const selectedYear = Number(year);
+
+        if (!Number.isInteger(selectedYear) || selectedYear < 1 || selectedYear > new Date().getFullYear()) {
+            return res.status(400).json({
+                error: 'Please enter a valid year.'
+            });
+        }
+
         const newEntry = new Entry({
             message: message.trim(),
-            year: new Date().getFullYear()
+            year: selectedYear
         });
 
         const savedEntry = await newEntry.save();
@@ -75,9 +83,4 @@ router.post('/entries', async function(req, res) {
         });
     }
 });
-
-
-
-
 module.exports = router;
-

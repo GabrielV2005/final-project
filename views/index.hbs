@@ -16,6 +16,19 @@
     required
   ></textarea>
 
+<label for="year">What year was this message written?</label>
+
+<input
+  type="number"
+  id="year"
+  name="year"
+  placeholder="Example: 1720"
+  min="1"
+  max="2026"
+  required
+>
+
+
   <button type="submit">Release Message</button>
 </form>
 
@@ -34,6 +47,7 @@ document.getElementById('messageForm').addEventListener('submit', async function
     event.preventDefault();
 
     const message = document.getElementById('message').value;
+    const year = document.getElementById('year').value;
 
     try {
         const response = await fetch('/entries', {
@@ -41,7 +55,7 @@ document.getElementById('messageForm').addEventListener('submit', async function
             headers: {
                 'Content-Type': 'application/json'
             },
-            body: JSON.stringify({ message: message })
+            body: JSON.stringify({ message: message, year: year })
         });
 
         const result = await response.json();
