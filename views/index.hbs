@@ -3,34 +3,37 @@
 <h1>{{title}}</h1>
 <p>Send a thought into the ocean. Someone, somewhere, may discover it.</p>
 
+
 <h2>Release a Message</h2>
 
 <form id="messageForm">
-  <label for="message">Your Anonymous Message</label>
 
-  <textarea
-    id="message"
-    name="message"
-    placeholder="Write something you'd like to send across the ocean..."
-    maxlength="500"
+  <div class="paper-writing">
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Write your message here..."
+      maxlength="500"
+      required
+    ></textarea>
+  </div>
+
+  <label for="year">What year was this message written?</label>
+
+  <input
+    type="number"
+    id="year"
+    name="year"
+    placeholder="Example: 1720"
+    min="1"
+    max="2026"
     required
-  ></textarea>
-
-<label for="year">What year was this message written?</label>
-
-<input
-  type="number"
-  id="year"
-  name="year"
-  placeholder="Example: 1720"
-  min="1"
-  max="2026"
-  required
->
-
+  >
 
   <button type="submit">Release Message</button>
+
 </form>
+
 
 <h2>Messages Across the Ocean</h2>
 
