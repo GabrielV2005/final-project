@@ -4,7 +4,7 @@
 <p>Send a thought into the ocean. Someone, somewhere, may discover it.</p>
 
 
-<h2>Release a Message</h2>
+
 
 <form id="messageForm">
 
@@ -12,13 +12,16 @@
     <textarea
       id="message"
       name="message"
-      placeholder="Write your message here..."
+      placeholder="Write your message here, traveler..."
       maxlength="500"
       required
     ></textarea>
   </div>
 
-  <label for="year">What year was this message written?</label>
+  
+<div class="release-controls">
+
+  <label for="year">What year was your message written?</label>
 
   <input
     type="number"
@@ -30,9 +33,16 @@
     required
   >
 
-  <button type="submit">Release Message</button>
+  <button type="submit">Release Your Message</button>
+
+</div>
 
 </form>
+
+<div class="bottle-release" id="bottleRelease" hidden>
+  <img src="/images/bottle.webp" alt="A message in a bottle">
+  <p>Your message has been released into the ocean!</p>
+</div>
 
 
 <h2>Messages Across the Ocean</h2>

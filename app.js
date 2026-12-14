@@ -21,8 +21,8 @@ mongoose.connect(process.env.MONGO_URL, {
         console.log('Connected to MongoDB!');
     })
     .catch(function(error) {
-        console.log('Error connecting to MongoDB.');
-    })
+        console.log('Error connecting to MongoDB:', error);
+    });
 
 // view engine setup
 app.set('views', path.join(__dirname, 'views'));
