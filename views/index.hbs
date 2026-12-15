@@ -40,14 +40,63 @@
 </form>
 
 <div class="bottle-release" id="bottleRelease" hidden>
-  <img src="/images/bottle.webp" alt="A message in a bottle">
-  <p>Your message has been released into the ocean!</p>
+  <div id="bottleContainer"></div>
+</div>
+
+<div class="message-display" id="messageDisplay" hidden>
+  <div class="paper-reading">
+    <p id="displayedMessage"></p>
+    <p id="displayedYear"></p>
+    <button type="button" id="closeMessage">Close</button>
+  </div>
 </div>
 
 
 
-
 <script>
+
+// Load all messages and create a bottle for each one
+async function loadBottles() {
+    try {
+        const response = await fetch('/entries');
+        const entries = await response.json();
+
+        if (!response.ok) {
+            throw new Error('Could not retrieve messages.');
+        }
+
+        const container = document.getElementById('bottleContainer');
+        container.innerHTML = '';
+
+        entries.forEach((entry, index) => {
+            const bottle = document.createElement('img');
+
+            bottle.src = '/images/bottle.webp';
+            bottle.alt = 'Message in a bottle';
+            bottle.title = 'Click to read this message';
+
+            bottle.style.left = (5 + Math.random() * 85) + '%';
+            bottle.style.animationDelay = (index * -2) + 's';
+
+            // Open the message belonging to this bottle
+            bottle.addEventListener('click', function() {
+                document.getElementById('displayedMessage').textContent = entry.message;
+                document.getElementById('displayedYear').textContent = 'Written in ' + entry.year;
+
+                document.getElementById('messageDisplay').hidden = false;
+                bottle.style.display = 'none';
+            });
+
+            container.appendChild(bottle);
+        });
+
+    } catch (error) {
+        console.error(error);
+        alert('Could not load the bottles.');
+    }
+}
+
+// Submit a new message
 document.getElementById('messageForm').addEventListener('submit', async function(event) {
     event.preventDefault();
 
@@ -68,21 +117,9 @@ document.getElementById('messageForm').addEventListener('submit', async function
         if (response.ok) {
             document.getElementById('messageForm').style.display = 'none';
 
-            const bottle = document.getElementById('bottleRelease');
-            const bottleImage = bottle.querySelector('img');
+            document.getElementById('bottleRelease').hidden = false;
 
-            bottle.hidden = false;
-
-            function launchBottle() {
-                const randomPosition = Math.random() * 80 + 10;
-
-                bottleImage.style.left = randomPosition + '%';
-            }
-
-            launchBottle();
-
-            bottleImage.addEventListener('animationiteration', launchBottle);
-
+            await loadBottles();
         } else {
             alert(result.error || 'Something went wrong.');
         }
@@ -92,4 +129,10 @@ document.getElementById('messageForm').addEventListener('submit', async function
         alert('Could not send your message. Please try again.');
     }
 });
+
+// Close the parchment
+document.getElementById('closeMessage').addEventListener('click', function() {
+    document.getElementById('messageDisplay').hidden = true;
+});
+
 </script>

@@ -66,8 +66,7 @@ a {
 }
 
 
-
-body > :not(.ocean):not(.bubbles) {
+body > :not(.ocean):not(.bubbles):not(.bottle-release) {
   position: relative;
   z-index: 1;
 }
@@ -246,23 +245,23 @@ body > :not(.ocean):not(.bubbles) {
 }
 
 /* Bottle floating through the ocean */
+
+/* Bottle floating through the ocean */
 .bottle-release {
   position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 10;
   pointer-events: none;
 }
 
 .bottle-release img {
   position: absolute;
-  bottom: 0;
-  left: 50%;
   width: 100px;
   height: auto;
-  transform: translateX(-50%);
-  animation: bottle-rise 8s linear infinite;
+  bottom: -120px;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: bottle-rise 12s linear infinite;
 }
 
 .bottle-release p {
@@ -274,13 +273,70 @@ body > :not(.ocean):not(.bubbles) {
 }
 
 @keyframes bottle-rise {
-  0% {
-    bottom: 0;
-    transform: translateX(-50%) rotate(-5deg);
+  from {
+    bottom: -120px;
   }
 
-  100% {
-    bottom: 100%;
-    transform: translateX(-50%) rotate(10deg);
+  to {
+    bottom: calc(100% + 120px);
   }
+}
+
+/* Parchment displayed when reading a bottle */
+body > .message-display {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 15, 35, 0.65);
+}
+
+.message-display[hidden] {
+  display: none !important;
+}
+
+.paper-reading {
+  width: 520px;
+  max-width: 85%;
+  min-height: 300px;
+  padding: 65px 55px;
+  box-sizing: border-box;
+
+  background-image: url('/images/parchment.webp');
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  color: #49321e;
+  font-family: 'IM Fell English', serif;
+  text-align: center;
+}
+
+#displayedMessage {
+  font-size: 21px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+#displayedYear {
+  font-size: 17px;
+  margin-top: 15px;
+}
+
+#closeMessage {
+  padding: 8px 20px;
+  border: 2px solid #8b622e;
+  border-radius: 5px;
+  background: linear-gradient(#b78b4e, #79502b);
+  color: #fff1d0;
+  font-family: 'IM Fell English', serif;
+  font-size: 17px;
+  cursor: pointer;
 }
