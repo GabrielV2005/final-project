@@ -72,6 +72,37 @@
 
 
 <script>
+// Background music controls
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicToggle = document.getElementById('musicToggle');
+const musicVolume = document.getElementById('musicVolume');
+const musicMute = document.getElementById('musicMute');
+
+backgroundMusic.volume = Number(musicVolume.value);
+
+musicToggle.addEventListener('click', async function() {
+    if (backgroundMusic.paused) {
+        try {
+            await backgroundMusic.play();
+            musicToggle.textContent = 'Pause Music';
+        } catch (error) {
+            console.error(error);
+            alert('Could not play the music.');
+        }
+    } else {
+        backgroundMusic.pause();
+        musicToggle.textContent = 'Play Music';
+    }
+});
+
+musicVolume.addEventListener('input', function() {
+    backgroundMusic.volume = Number(musicVolume.value);
+});
+
+musicMute.addEventListener('click', function() {
+    backgroundMusic.muted = !backgroundMusic.muted;
+    musicMute.textContent = backgroundMusic.muted ? 'Unmute' : 'Mute';
+});
 
 // Load all messages and create a bottle for each one
 async function loadBottles() {
