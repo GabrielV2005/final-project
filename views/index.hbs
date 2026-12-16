@@ -124,8 +124,10 @@ async function loadBottles() {
             bottle.alt = 'Message in a bottle';
             bottle.title = 'Click to read this message';
 
-            bottle.style.left = (5 + Math.random() * 85) + '%';
-            bottle.style.animationDelay = (index * -2) + 's';
+            // Random horizontal position
+            bottle.style.left = (Math.random() * 90) + '%';
+            // Random vertical starting position
+            bottle.style.animationDelay = (-Math.random() * 12) + 's';
 
             // Open the message belonging to this bottle
             bottle.addEventListener('click', function() {
