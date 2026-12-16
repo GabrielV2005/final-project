@@ -3,7 +3,25 @@
 <h1>{{title}}</h1>
 <p>Send a thought into the ocean. Someone, somewhere, may discover it.</p>
 
+<audio id="backgroundMusic" loop>
+  <source src="/audio/piratemusic.m4a" type="audio/mp4">
+</audio>
 
+<div class="music-player">
+  <button type="button" id="musicToggle">Play Music</button>
+
+  <label for="musicVolume">Volume</label>
+  <input
+    type="range"
+    id="musicVolume"
+    min="0"
+    max="1"
+    step="0.01"
+    value="0.5"
+  >
+
+  <button type="button" id="musicMute">Mute</button>
+</div>
 
 
 <form id="messageForm">
