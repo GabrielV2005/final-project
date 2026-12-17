@@ -1,6 +1,7 @@
 /* Pirate-style writing font */
 @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap');
 
+
 body {
   margin: 0;
   padding: 0;
@@ -15,6 +16,10 @@ body {
     #087ca5 45%,
     #022244 100%
   );
+}
+
+h1 {
+  font-family: 'Pirata One', cursive;
 }
 
 a {
@@ -167,7 +172,7 @@ body > :not(.ocean):not(.bubbles):not(.bottle-release) {
   aspect-ratio: 1.85 / 1;
   margin: 15px auto;
 
-  background-image: url('/images/');
+  background-image: url('/images/parchment1.png');
   background-size: 108% 108%;
   background-position: center;
   background-repeat: no-repeat;
@@ -304,7 +309,7 @@ body > .message-display {
   padding: 65px 55px;
   box-sizing: border-box;
 
-  background-image: url('/images/');
+  background-image: url('/images/parchment1.png');
   background-size: 100% 100%;
   background-position: center;
   background-repeat: no-repeat;

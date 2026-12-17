@@ -14,7 +14,7 @@ router.get('/', async function(req, res, next) {
         
 
         res.render('index', {
-            title: 'Messages Across the Ocean',
+            title: 'Lost Treasure',
             entries: entries
         });
 
