@@ -18,8 +18,21 @@ body {
   );
 }
 
-h1 {
+h1, p{
   font-family: 'Pirata One', cursive;
+}
+
+.page-heading {
+  text-align: center;
+  margin: 25px auto 15px;
+}
+
+.page-heading h1 {
+  margin-bottom: 10px;
+}
+
+.page-heading p {
+  margin-top: 0;
 }
 
 a {
@@ -71,7 +84,7 @@ a {
 }
 
 
-body > :not(.ocean):not(.bubbles):not(.bottle-release) {
+body > :not(.ocean):not(.bubbles):not(.bottle-release):not(.music-player) {
   position: relative;
   z-index: 1;
 }
@@ -249,7 +262,35 @@ body > :not(.ocean):not(.bubbles):not(.bottle-release) {
   transform: translateY(-2px);
 }
 
-/* Bottle floating through the ocean */
+/*music player button */
+.music-player button {
+  padding: 12px 25px;
+  border: 2px solid #8b622e;
+  border-radius: 6px;
+  background: linear-gradient(#b78b4e, #79502b);
+  color: #fff1d0;
+  font-family: 'IM Fell English', serif;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+/* Music button hover effect */
+.music-player button:hover {
+  background: linear-gradient(#c99d60, #916536);
+  transform: translateY(-2px);
+}
+/* Music button location*/
+.music-player {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 30;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
 /* Bottle floating through the ocean */
 .bottle-release {
