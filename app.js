@@ -14,7 +14,11 @@ dotenv.config();
 const mongoose = require('mongoose');
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGO_URL, {
+const mongoUrl = (process.env.MONGO_URL || '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
+
+mongoose.connect(mongoUrl, {
     dbName: 'publicArchive'
 })
     .then(function() {
